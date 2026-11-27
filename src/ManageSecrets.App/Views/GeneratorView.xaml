@@ -1,0 +1,99 @@
+<UserControl x:Class="ManageSecrets.App.Views.GeneratorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:ManageSecrets.App.ViewModels"
+             xmlns:controls="clr-namespace:ManageSecrets.App.Controls"
+             mc:Ignorable="d"
+             d:DataContext="{d:DesignInstance Type=vm:GeneratorViewModel}"
+             d:DesignWidth="640" d:DesignHeight="640">
+
+    <StackPanel>
+        <!-- Encabezado (solo como página) -->
+        <StackPanel Margin="0,0,0,24" Visibility="{Binding IsInline, Converter={StaticResource BoolToVisInverse}}">
+            <TextBlock Text="Generador de contraseñas" Style="{StaticResource H1}" />
+            <TextBlock Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,6,0,0"
+                       Text="Crea contraseñas aleatorias con tus especificaciones. Se generan en este equipo con el generador criptográfico del sistema; no se guardan a menos que las uses en una entrada." />
+        </StackPanel>
+        <TextBlock Text="Generar contraseña" Style="{StaticResource H3}" Margin="0,0,0,12"
+                   Visibility="{Binding IsInline, Converter={StaticResource BoolToVis}}" />
+
+        <!-- Resultado -->
+        <Border Background="{StaticResource Bg0Brush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="12" Padding="18,14,10,14">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource IconButton}" Content="&#xE72C;" ToolTip="Generar otra" Command="{Binding RegenerateCommand}" />
+                    <Button Style="{StaticResource IconButton}" Content="&#xE8C8;" ToolTip="Copiar" Command="{Binding CopyCommand}" Margin="4,0,0,0"
+                            Visibility="{Binding CanCopy, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
+                <controls:ColoredPasswordText Secret="{Binding GeneratedPassword}" FontFamily="{StaticResource MonoFont}" FontSize="18"
+                                              Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" VerticalAlignment="Center"
+                                              MinHeight="26" />
+            </DockPanel>
+        </Border>
+        <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource ErrorText}"
+                   Visibility="{Binding ErrorMessage, Converter={StaticResource NullToVis}}" />
+        <controls:StrengthMeter Result="{Binding Strength}" Margin="0,12,0,0" />
+
+        <!-- Longitud -->
+        <TextBlock Text="Longitud" Style="{StaticResource FieldLabel}" Margin="0,22,0,6" />
+        <DockPanel>
+            <TextBox DockPanel.Dock="Right" Width="64" MinHeight="36" Padding="6,0" TextAlignment="Center"
+                     Text="{Binding Length, UpdateSourceTrigger=PropertyChanged, Delay=350}" ToolTip="De 4 a 128 caracteres" />
+            <Slider Minimum="4" Maximum="64" Value="{Binding Length}" Margin="0,0,16,0" VerticalAlignment="Center"
+                    ToolTip="Arrastra o usa las flechas del teclado" />
+        </DockPanel>
+
+        <!-- Tipos de caracteres -->
+        <TextBlock Text="Incluir" Style="{StaticResource FieldLabel}" Margin="0,20,0,8" />
+        <UniformGrid Columns="2">
+            <CheckBox Content="Mayúsculas  A–Z" IsChecked="{Binding IncludeUppercase}" Margin="0,0,0,12" />
+            <CheckBox Content="Minúsculas  a–z" IsChecked="{Binding IncludeLowercase}" Margin="0,0,0,12" />
+            <CheckBox Content="Números  0–9" IsChecked="{Binding IncludeDigits}" Margin="0,0,0,12" />
+            <CheckBox Content="Símbolos  !@#$…" IsChecked="{Binding IncludeSymbols}" Margin="0,0,0,12" />
+        </UniformGrid>
+        <CheckBox Content="Evitar caracteres ambiguos  (0 O o 1 l I |)" IsChecked="{Binding ExcludeAmbiguous}" />
+
+        <!-- Requisitos avanzados -->
+        <Grid Margin="0,8,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Mínimo de números" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding MinDigits, UpdateSourceTrigger=PropertyChanged, Delay=350}"
+                         IsEnabled="{Binding IncludeDigits}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Mínimo de símbolos" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding MinSymbols, UpdateSourceTrigger=PropertyChanged, Delay=350}"
+                         IsEnabled="{Binding IncludeSymbols}" />
+            </StackPanel>
+        </Grid>
+
+        <DockPanel Margin="0,16,0,6">
+            <Button DockPanel.Dock="Right" Style="{StaticResource LinkButton}" Content="Restablecer" FontSize="12"
+                    Command="{Binding ResetSymbolsCommand}" />
+            <TextBlock Text="Símbolos permitidos (algunos sitios solo aceptan ciertos)" Style="{StaticResource FieldLabel}" Margin="0" VerticalAlignment="Center" />
+        </DockPanel>
+        <TextBox Text="{Binding SymbolSet, UpdateSourceTrigger=PropertyChanged, Delay=300}" FontFamily="{StaticResource MonoFont}"
+                 IsEnabled="{Binding IncludeSymbols}" />
+
+        <TextBlock Text="Excluir estos caracteres" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding ExcludedCharacters, UpdateSourceTrigger=PropertyChanged, Delay=300}" FontFamily="{StaticResource MonoFont}"
+                 Tag="p. ej.  {}[]&lt;&gt;" />
+
+        <!-- Usar en el editor -->
+        <Button Style="{StaticResource PrimaryButton}" Command="{Binding UseCommand}" Margin="0,22,0,0" Height="42"
+                HorizontalAlignment="Stretch"
+                Visibility="{Binding IsInline, Converter={StaticResource BoolToVis}}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="13" Margin="0,0,8,0" />
+                <TextBlock Text="Usar esta contraseña" />
+            </StackPanel>
+        </Button>
+    </StackPanel>
+</UserControl>

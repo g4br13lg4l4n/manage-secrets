@@ -1,0 +1,23 @@
+## Visual Studio / .NET
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+TestResults/
+*.nupkg
+.idea/
+
+## Nunca subir bóvedas reales
+*.msvault
+*.msvault.bak
+*.msvault.tmp
+
+## Publicación
+artifacts/

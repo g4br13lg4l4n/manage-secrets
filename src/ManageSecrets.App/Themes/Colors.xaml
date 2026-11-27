@@ -1,0 +1,65 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Paleta oscura. Contrastes de texto ≥ 4.5:1 sobre las superficies (WCAG AA). -->
+    <Color x:Key="Bg0Color">#0E1015</Color>
+    <Color x:Key="Bg1Color">#13161D</Color>
+    <Color x:Key="Bg2Color">#181C24</Color>
+    <Color x:Key="SurfaceColor">#1F242E</Color>
+    <Color x:Key="SurfaceHoverColor">#272D39</Color>
+    <Color x:Key="SurfaceActiveColor">#313847</Color>
+    <Color x:Key="LineColor">#2A303C</Color>
+    <Color x:Key="TextPrimaryColor">#E9EDF4</Color>
+    <Color x:Key="TextSecondaryColor">#A3ACBB</Color>
+    <Color x:Key="TextMutedColor">#7A8497</Color>
+    <Color x:Key="AccentColor">#4F8CFF</Color>
+    <Color x:Key="AccentHoverColor">#6B9FFF</Color>
+    <Color x:Key="AccentPressedColor">#3A76E8</Color>
+    <Color x:Key="AccentSubtleColor">#1D2F52</Color>
+    <Color x:Key="SuccessColor">#34D399</Color>
+    <Color x:Key="WarningColor">#FBBF24</Color>
+    <Color x:Key="DangerColor">#F87171</Color>
+
+    <SolidColorBrush x:Key="Bg0Brush" Color="{StaticResource Bg0Color}" />
+    <SolidColorBrush x:Key="Bg1Brush" Color="{StaticResource Bg1Color}" />
+    <SolidColorBrush x:Key="Bg2Brush" Color="{StaticResource Bg2Color}" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="{StaticResource SurfaceHoverColor}" />
+    <SolidColorBrush x:Key="SurfaceActiveBrush" Color="{StaticResource SurfaceActiveColor}" />
+    <SolidColorBrush x:Key="LineBrush" Color="{StaticResource LineColor}" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}" />
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}" />
+    <SolidColorBrush x:Key="AccentSubtleBrush" Color="{StaticResource AccentSubtleColor}" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+    <SolidColorBrush x:Key="SuccessSubtleBrush" Color="#14342A" />
+    <SolidColorBrush x:Key="WarningSubtleBrush" Color="#3A2E12" />
+    <SolidColorBrush x:Key="DangerSubtleBrush" Color="#3D1F22" />
+    <SolidColorBrush x:Key="OverlayBrush" Color="#B3000000" />
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#3A4252" />
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#4D5669" />
+    <SolidColorBrush x:Key="SelectionBrush" Color="#4F8CFF" Opacity="0.45" />
+    <SolidColorBrush x:Key="WhiteBrush" Color="#FFFFFF" />
+
+    <!-- Indicador de fortaleza (0 = muy débil … 4 = muy fuerte) -->
+    <SolidColorBrush x:Key="StrengthEmptyBrush" Color="#2A303C" />
+    <SolidColorBrush x:Key="Strength0Brush" Color="#F87171" />
+    <SolidColorBrush x:Key="Strength1Brush" Color="#FB923C" />
+    <SolidColorBrush x:Key="Strength2Brush" Color="#FBBF24" />
+    <SolidColorBrush x:Key="Strength3Brush" Color="#86D46B" />
+    <SolidColorBrush x:Key="Strength4Brush" Color="#34D399" />
+
+    <!-- Colores de caracteres al mostrar contraseñas (como Bitwarden/1Password) -->
+    <SolidColorBrush x:Key="PwdDigitBrush" Color="#7CB7FF" />
+    <SolidColorBrush x:Key="PwdSymbolBrush" Color="#FFB86B" />
+
+    <FontFamily x:Key="UiFont">Segoe UI</FontFamily>
+    <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
+
+</ResourceDictionary>
